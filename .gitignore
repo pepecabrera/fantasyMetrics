@@ -1,0 +1,24 @@
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Datos de las fuentes, volcados y modelos: nunca se publican
+/data/
+/models/
+temporada-*.json
+*.dump
+
+# Python
+__pycache__/
+*.py[oc]
+/build/
+/dist/
+*.egg-info
+.venv
+
+# Cachés y sistema
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store

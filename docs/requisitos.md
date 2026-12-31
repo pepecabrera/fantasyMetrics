@@ -131,6 +131,5 @@ Comprobado el 31/12/2026 con la temporada 2026/27. Falta confirmarlo en las ante
 
 ## 9. Por decidir
 
-- Qué licencia lleva el código: en la fase 1.
 - Dónde se despliega la API: en la fase 6.
 - Con qué tecnología se hace la web, y si es pública o con contraseña: en la fase 7.
