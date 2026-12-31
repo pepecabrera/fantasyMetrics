@@ -4,7 +4,7 @@
 
 Predicción de los puntos de LaLiga Fantasy de cada jugador en la próxima jornada, con Machine Learning.
 
-**Estado:** en desarrollo. Todavía no hay datos ni predicciones.
+**Estado:** en desarrollo. Hay datos de cuatro temporadas en una base privada, pero todavía no hay predicciones.
 
 - [Requisitos](docs/requisitos.md): qué debe hacer y cómo se comprueba
 - [Fases](docs/fases.md): qué está hecho y qué falta
@@ -20,6 +20,19 @@ Necesitas [uv](https://docs.astral.sh/uv/), que instala Python y las dependencia
 uv sync
 ```
 
+## Cargar los datos
+
+Copia `.env.example` como `.env` y rellénalo. Necesitas una key propia de Analítica Fantasy y una base Postgres.
+
+```bash
+uv run --env-file .env python -m fantasymetrics.migrar          # crea las tablas que falten
+uv run --env-file .env python -m fantasymetrics.descarga 2023   # una petición por temporada
+uv run --env-file .env python -m fantasymetrics.carga 2023      # admite varias temporadas
+uv run --env-file .env python -m fantasymetrics.controles       # solo lee y muestra recuentos
+```
+
+La temporada se nombra por su año de inicio. Las descargas se guardan en `~/fantasyMetrics-datos`, fuera del repositorio. Repetir la carga no cambia nada, y si algo no cuadra no entra ningún dato.
+
 ## Comprobaciones
 
 ```bash
@@ -29,6 +42,8 @@ uv run pytest               # tests
 ```
 
 GitHub ejecuta las mismas comprobaciones en cada *push*, en cualquier rama.
+
+Los tests de base de datos se saltan si no defines `TEST_DATABASE_URL`. En GitHub se ejecutan siempre.
 
 ## Datos
 

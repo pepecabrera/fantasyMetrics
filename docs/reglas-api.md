@@ -46,7 +46,7 @@ Cada temporada llega completa en una sola respuesta. El histórico, de 2023/24 a
 
 ## 4. Cómo se leen
 
-Comprobado el 31/12/2026 con la temporada 2026/27. Las anteriores pueden traer menos campos.
+Comprobado el 31/12/2026 con las cuatro temporadas, de 2023/24 a 2026/27: todas traen los mismos campos.
 
 Los datos están en `data.products[0]`: `season`, `pointsUpdatedAt`, `rounds` y `players`. Salvo `rounds`, los campos de esta tabla son de cada elemento de `players`:
 
@@ -70,6 +70,21 @@ Los datos están en `data.products[0]`: `season`, `pointsUpdatedAt`, `rounds` y 
 
 - **Un campo que no aparece es un dato que no tienen.** No es un cero. La única excepción son los conceptos de `breakdown`.
 - La posición en la lista no es el número de jornada: hay que leerlo siempre en `rounds`.
+
+### Huecos en temporadas pasadas
+
+Los puntos que hay son correctos, pero faltan jugadores. Se ve al sumar los minutos de cada equipo, que deberían rondar los 990 por partido:
+
+| Temporada | Minutos presentes | Veces que un equipo tiene menos de 11 jugadores |
+|---|---|---|
+| 2023/24 | 98,8 % | 0 |
+| 2024/25 | 97,0 % | 6 |
+| 2025/26 | 99,2 % | 1 |
+| 2026/27, hasta la jornada 17 | 99,5 % | 0 |
+
+- **El hueco grande está al final de 2024/25:** entre las jornadas 31 y 38 falta el 10 % de los minutos.
+- En esa temporada, 33 jugadores habituales dejan de tener puntos entre las jornadas 24 y 27. En 2023/24 son 2, y en 2025/26, 6. No se conoce la causa.
+- **En esos casos, no tener puntos no demuestra que no jugara.** En la fase 4 se decide cómo tratarlo.
 
 ## 5. Cuándo se actualizan
 

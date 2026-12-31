@@ -101,7 +101,7 @@ Con tres temporadas de histórico ya no hace falta reservar las últimas jornada
 
 ## 7. Qué traen los datos
 
-Comprobado el 31/12/2026 con la temporada 2026/27. Falta confirmarlo en las anteriores, en la fase 2.
+Comprobado el 31/12/2026 con las cuatro temporadas.
 
 | Dato | ¿Viene? | Consecuencia |
 |---|---|---|
@@ -114,6 +114,7 @@ Comprobado el 31/12/2026 con la temporada 2026/27. Falta confirmarlo en las ante
 | Próximos partidos y fechas | ❌ | La web muestra solo el número de jornada |
 | Fecha de los partidos pasados | ❌ | En la fase 4 se mide cuánto afectan los aplazados a la validación |
 | Lesiones y sanciones | ❌ | Se mantiene el aviso de RF-16 |
+| Todos los jugadores de temporadas pasadas | ⚠️ Faltan algunos, sobre todo al final de 2024/25 | Sus ausencias pueden parecer «no jugó». Detalle en [reglas-api.md](reglas-api.md) |
 
 ## 8. Fuera de alcance
 
