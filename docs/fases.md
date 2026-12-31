@@ -1,0 +1,127 @@
+# Fases de fantasyMetrics
+
+Estado: **aprobado el 31/12/2026**.
+
+Cada fase acaba en algo que se puede ejecutar y revisar, y no empieza hasta que se aprueba la anterior. Qué debe cumplir la aplicación está en [requisitos.md](requisitos.md), y las condiciones de los datos, en [reglas-api.md](reglas-api.md).
+
+## Alcance de la primera versión
+
+| Entra | No entra |
+|---|---|
+| Puntos y desglose desde 2023/24, en una base privada | Precios, lesiones y sanciones |
+| Actualización automática de los datos | Otras fuentes en lo que se publica |
+| Probabilidad de jugar y puntos esperados en la próxima jornada | Probabilidad de 10 puntos o más |
+| API con las predicciones | Puntos reales, aciertos o jornadas pasadas |
+| Web para móvil con los mejores jugadores | Página de cada jugador, cuentas, pagos y publicidad |
+
+**Lo imprescindible es llegar a la fase 6.** La web puede cambiar de tecnología sin tocar lo demás.
+
+## Fase 0. Documentación
+
+- [x] Reglas de la API
+- [x] Requisitos aprobados
+- [x] Alcance y fases aprobados
+- [x] Ver una respuesta real de la API y anotar qué campos trae
+- [x] Diagrama de clases, en `clases.xml`
+- [x] Diagrama de flujo, en `flujo.xml`
+
+La respuesta se mira antes de dibujar las clases para no inventar sus campos. Es una sola descarga, sin código.
+
+**Terminada cuando:** los cinco documentos están aprobados y en `main`.
+
+## Fase 1. Base del proyecto
+
+- [ ] Proyecto de Python con `uv`, `ruff` y `pytest`
+- [ ] `.gitignore` y `.env.example`, antes que cualquier otro código
+- [ ] Comprobaciones automáticas en GitHub Actions
+- [ ] README, licencia y guía de trabajo
+
+**Terminada cuando:** las comprobaciones salen en verde en GitHub.
+
+## Fase 2. Datos en Supabase
+
+- [ ] Proyecto de Supabase y esquema SQL con migraciones numeradas
+- [ ] Descarga de una temporada con la key
+- [ ] Lectura y comprobación de la respuesta
+- [ ] Carga de 2023/24, 2024/25, 2025/26 y lo jugado de 2026/27
+- [ ] Controles de calidad
+
+**Terminada cuando:** las cuatro temporadas pasan los controles y repetir la carga no duplica nada.
+
+## Fase 3. Actualización automática
+
+- [ ] Tarea programada en GitHub Actions que descarga la temporada actual **una vez al día**
+- [ ] Guardar solo lo nuevo o lo corregido, y no hacer nada si no hay cambios
+- [ ] Detectar cuándo se cierra una jornada, con la regla de los requisitos
+- [ ] Aviso cuando falle
+
+**Por qué cada día y no los martes o miércoles:** la temporada entera llega en una petición, así que comprobarla a diario cuesta 1 de las 60 permitidas por hora. Así no hace falta conocer el calendario:
+
+| Caso | Qué pasa |
+|---|---|
+| Jornada intersemanal | Entra al día siguiente |
+| Partido adelantado | Se guarda en su jornada original, aunque sea muy posterior |
+| Partido aplazado | Sus puntos entran cuando se juegue. No bloquea la predicción de la jornada siguiente |
+| Corrección de puntos | Sustituye al valor anterior |
+
+**Terminada cuando:** una jornada completa entra sola, sin intervención manual.
+
+## Fase 4. Modelos
+
+- [ ] Exploración de los datos en un cuaderno, publicado sin tablas de la fuente
+- [ ] Variables, con un test que demuestra que ninguna usa datos futuros
+- [ ] Referencia: media de los últimos 5 partidos jugados × frecuencia con que juega
+- [ ] Modelo de probabilidad de jugar y modelo de puntos si juega
+- [ ] Elección con 2025/26 y prueba final con lo ya jugado de 2026/27
+- [ ] Una jornada en vivo: predicciones guardadas antes de que empiece y comparadas al terminar
+
+**Dos comprobaciones distintas:** que el modelo es bueno se decide con el histórico, que son decenas de jornadas. La jornada en vivo comprueba que el proceso funciona de principio a fin. Una sola jornada depende demasiado de la suerte para medir la calidad del modelo.
+
+**Terminada cuando:** el modelo supera a la referencia en el histórico, y el error de la jornada en vivo está dentro de lo habitual en 2025/26.
+
+## Fase 5. Predicciones automáticas
+
+- [ ] Cuando se cierra una jornada y sus datos están guardados, se calculan las predicciones de la siguiente
+- [ ] Se guardan en la base con su hora y su versión del modelo
+- [ ] Comparación interna con los puntos reales
+
+**Terminada cuando:** se completan dos jornadas seguidas sin intervención manual.
+
+## Fase 6. API
+
+- [ ] Comparar opciones y elegir dónde se despliega
+- [ ] FastAPI de solo lectura, con un usuario de base de datos que no puede leer los puntos ni los desgloses
+- [ ] Predicciones de la próxima jornada, ordenadas por puntos esperados
+- [ ] Fecha de la última actualización
+- [ ] Despliegue
+
+**Terminada cuando:** la API pública responde con las predicciones de la próxima jornada y con nada más.
+
+## Fase 7. Web
+
+- [ ] Comparar opciones y elegir: Next.js en Vercel, Cloudflare o AWS Amplify, entre otras
+- [ ] Predicciones y mejores jugadores, pensado para móvil
+- [ ] Enlace a Analítica Fantasy, hora de actualización y avisos
+
+**Terminada cuando:** se puede usar desde el móvil y cumple los requisitos RF-12 a RF-16.
+
+## Forma de trabajar
+
+- **Claude** escribe código, tests y documentos, y propone los commits. **El autor** revisa y hace todo lo de git.
+- **`main` siempre funciona** y es la única rama permanente.
+- Cada tarea va en una rama corta que sale de `main`, como `feat/esquema-sql` o `docs/diagramas`, y vuelve con las comprobaciones en verde.
+- Varios commits atómicos por rama: cada uno es un cambio completo y deja los tests en verde.
+- Las versiones son etiquetas sobre `main`, no una rama:
+
+| Versión | Al terminar |
+|---|---|
+| `v0.1.0` | Fase 3: datos que se actualizan solos |
+| `v0.2.0` | Fase 5: predicciones automáticas |
+| `v0.3.0` | Fase 6: API pública |
+| `v1.0.0` | Fase 7: web |
+
+## Más adelante
+
+- Página de cada jugador y probabilidad de 10 puntos o más.
+- Mejor once de la jornada y recomendaciones para una plantilla concreta.
+- Cuotas de football-data, si mejoran el modelo y autorizan su uso en la web.
