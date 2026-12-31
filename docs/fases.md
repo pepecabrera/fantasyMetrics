@@ -52,10 +52,10 @@ Pasan sin errores, con avisos en 2024/25 y 2025/26: a la fuente le faltan jugado
 
 ## Fase 3. Actualización automática
 
-- [ ] Tarea programada en GitHub Actions que descarga la temporada actual **una vez al día**
-- [ ] Guardar solo lo nuevo o lo corregido, y no hacer nada si no hay cambios
-- [ ] Detectar cuándo se cierra una jornada, con la regla de los requisitos
-- [ ] Aviso cuando falle
+- [x] Tarea programada en GitHub Actions que descarga la temporada actual **una vez al día**
+- [x] Guardar solo lo nuevo o lo corregido, y no hacer nada si no hay cambios
+- [x] Detectar cuándo se cierra una jornada, con la regla de los requisitos
+- [x] Aviso cuando falle
 
 **Por qué cada día y no los martes o miércoles:** la temporada entera llega en una petición, así que comprobarla a diario cuesta 1 de las 60 permitidas por hora. Así no hace falta conocer el calendario:
 
@@ -112,7 +112,7 @@ Pasan sin errores, con avisos en 2024/25 y 2025/26: a la fuente le faltan jugado
 
 - **Claude** escribe código, tests y documentos, y propone los commits. **El autor** revisa y hace todo lo de git.
 - **`main` siempre funciona** y es la única rama permanente.
-- Cada tarea va en una rama corta que sale de `main`, como `feat/esquema-sql` o `docs/diagramas`, y vuelve con las comprobaciones en verde.
+- Cada bloque de trabajo, como una fase o una parte grande de ella, va en una rama que sale de `main`, como `feat/datos-temporadas`, y vuelve con las comprobaciones en verde.
 - Varios commits atómicos por rama: cada uno es un cambio completo y deja los tests en verde.
 - Las versiones son etiquetas sobre `main`, no una rama:
 

@@ -33,6 +33,18 @@ uv run --env-file .env python -m fantasymetrics.controles       # solo lee y mue
 
 La temporada se nombra por su año de inicio. Las descargas se guardan en `~/fantasyMetrics-datos`, fuera del repositorio. Repetir la carga no cambia nada, y si algo no cuadra no entra ningún dato.
 
+## Tarea diaria
+
+GitHub Actions la lanza todos los días a las 06:17 UTC. Descarga la temporada actual, guarda lo nuevo y lo corregido, y dice qué jornadas se han cerrado. Necesita los secretos `AF_API_KEY` y `DATABASE_URL` en *Settings → Secrets and variables → Actions*.
+
+Si algo falla o no cuadra, no guarda nada ni reintenta, y GitHub avisa por correo. GitHub desactiva las tareas programadas tras 60 días sin actividad en el repositorio: se reactivan en la pestaña *Actions*.
+
+También se puede lanzar a mano, en la pestaña *Actions* con *Run workflow*, o en local:
+
+```bash
+uv run --env-file .env python -m fantasymetrics.diaria
+```
+
 ## Comprobaciones
 
 ```bash
