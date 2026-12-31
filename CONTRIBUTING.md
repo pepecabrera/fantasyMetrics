@@ -1,6 +1,6 @@
 # Guía de trabajo
 
-`main` siempre funciona y es la única rama permanente. Cada tarea se hace en una rama corta y entra con `git merge --no-ff`, sin *pull requests*.
+`main` siempre funciona y es la única rama permanente. Cada bloque de trabajo, como una fase o una parte grande de ella, va en una rama con varios commits y entra con `git merge --no-ff`, sin *pull requests*.
 
 ## Reparto
 
@@ -9,7 +9,7 @@
 
 ## Nombres
 
-- Ramas, una por tarea: `feat/esquema-sql`, `fix/lectura-puntos`, `docs/readme`.
+- Ramas, una por bloque: `feat/esquema-sql`, `fix/lectura-puntos`, `docs/readme`.
 - Commits con prefijo: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `ci:` o `chore:`.
 - Cada commit es un cambio completo y deja los tests en verde.
 
@@ -21,7 +21,7 @@ El repositorio es público, y los registros de GitHub Actions también.
 - Respuestas de las fuentes, volcados de la base o tablas con sus datos.
 - Nombres de jugadores, puntos o desgloses reales en tests, documentos, cuadernos o mensajes de las tareas.
 
-## Ciclo de una tarea
+## Ciclo de una rama
 
 1. Crear la rama desde `main` actualizada:
 
