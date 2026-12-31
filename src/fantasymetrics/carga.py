@@ -73,6 +73,11 @@ def guardar(conexion: psycopg.Connection, t: Temporada) -> tuple[int, int]:
     return len(nuevas) - corregidas, corregidas
 
 
+def sin_datos(error: psycopg.Error) -> str:
+    """El mensaje de Postgres puede incluir la fila entera o la dirección de la base."""
+    return f"{type(error).__name__} {error.diag.constraint_name or ''}".strip()
+
+
 if __name__ == "__main__":
     temporadas = sys.argv[1:]
     if not temporadas or not all(t.isdigit() for t in temporadas):
@@ -85,9 +90,5 @@ if __name__ == "__main__":
             except (ValueError, FileNotFoundError) as error:
                 raise SystemExit(f"No se ha cargado {temporada}: {error}") from None
             except psycopg.Error as error:
-                # El detalle de Postgres incluye la fila entera, con nombre y puntos.
-                raise SystemExit(
-                    f"No se ha cargado {temporada}: {type(error).__name__} "
-                    f"{error.diag.constraint_name or ''}"
-                ) from None
+                raise SystemExit(f"No se ha cargado {temporada}: {sin_datos(error)}") from None
             print(f"{temporada}: {nuevas} actuaciones nuevas y {corregidas} corregidas")
