@@ -40,13 +40,15 @@ La respuesta se mira antes de dibujar las clases para no inventar sus campos. Es
 
 ## Fase 2. Datos en Supabase
 
-- [ ] Proyecto de Supabase y esquema SQL con migraciones numeradas
-- [ ] Descarga de una temporada con la key
-- [ ] Lectura y comprobación de la respuesta
-- [ ] Carga de 2023/24, 2024/25, 2025/26 y lo jugado de 2026/27
-- [ ] Controles de calidad
+- [x] Proyecto de Supabase y esquema SQL con migraciones numeradas
+- [x] Descarga de una temporada con la key
+- [x] Lectura y comprobación de la respuesta
+- [x] Carga de 2023/24, 2024/25, 2025/26 y lo jugado de 2026/27
+- [x] Controles de calidad
 
 **Terminada cuando:** las cuatro temporadas pasan los controles y repetir la carga no duplica nada.
+
+Pasan sin errores, con avisos en 2024/25 y 2025/26: a la fuente le faltan jugadores. Está medido en [reglas-api.md](reglas-api.md).
 
 ## Fase 3. Actualización automática
 
@@ -69,6 +71,7 @@ La respuesta se mira antes de dibujar las clases para no inventar sus campos. Es
 ## Fase 4. Modelos
 
 - [ ] Exploración de los datos en un cuaderno, publicado sin tablas de la fuente
+- [ ] Decidir cómo tratar los huecos de las temporadas pasadas, sobre todo el final de 2024/25
 - [ ] Variables, con un test que demuestra que ninguna usa datos futuros
 - [ ] Referencia: media de los últimos 5 partidos jugados × frecuencia con que juega
 - [ ] Modelo de probabilidad de jugar y modelo de puntos si juega

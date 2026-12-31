@@ -4,7 +4,7 @@
 
 Predicción de los puntos de LaLiga Fantasy de cada jugador en la próxima jornada, con Machine Learning.
 
-**Estado:** en desarrollo, fase 2. Todavía no hay predicciones.
+**Estado:** en desarrollo. Hay datos de cuatro temporadas en una base privada, pero todavía no hay predicciones.
 
 - [Requisitos](docs/requisitos.md): qué debe hacer y cómo se comprueba
 - [Fases](docs/fases.md): qué está hecho y qué falta
