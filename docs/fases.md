@@ -31,10 +31,10 @@ La respuesta se mira antes de dibujar las clases para no inventar sus campos. Es
 
 ## Fase 1. Base del proyecto
 
-- [ ] Proyecto de Python con `uv`, `ruff` y `pytest`
-- [ ] `.gitignore` y `.env.example`, antes que cualquier otro código
-- [ ] Comprobaciones automáticas en GitHub Actions
-- [ ] README, licencia y guía de trabajo
+- [x] Proyecto de Python con `uv`, `ruff` y `pytest`
+- [x] `.gitignore` y `.env.example`, antes que cualquier otro código
+- [x] Comprobaciones automáticas en GitHub Actions
+- [x] README, licencia y guía de trabajo
 
 **Terminada cuando:** las comprobaciones salen en verde en GitHub.
 
