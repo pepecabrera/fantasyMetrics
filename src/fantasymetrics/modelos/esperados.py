@@ -1,8 +1,8 @@
 """Puntos esperados: la probabilidad de jugar por los puntos que haría si juega.
 
-Hay dos candidatos, uno lineal y otro de árboles. Cuál se usa se decide con 2025/26.
+Hay dos candidatos, uno lineal y otro de árboles. Con 2025/26 se eligió el de árboles.
 
-Para compararlos con la referencia en 2024/25:
+Para compararlos con la referencia en las dos temporadas:
 uv run --env-file .env python -m fantasymetrics.modelos.esperados
 """
 
@@ -24,7 +24,7 @@ from fantasymetrics.modelos.validacion import (
 from fantasymetrics.modelos.variables import VARIABLES, calcular, leer
 
 # 2023/24 solo entrena: al empezarla no hay pasado del que aprender.
-DESARROLLO = 2024
+DESARROLLO, ELECCION = 2024, 2025
 
 
 def _lineal(modelo):
@@ -79,7 +79,8 @@ def esperados(candidato: str) -> Modelo:
 if __name__ == "__main__":
     with conectar() as conexion:
         conexion.read_only = True
-        tabla = calcular(*leer(conexion, hasta=DESARROLLO))
+        tabla = calcular(*leer(conexion, hasta=ELECCION))
     modelos = {"referencia": referencia} | {c: esperados(c) for c in CANDIDATOS}
-    medidas = {nombre: medir(validar(tabla, m, DESARROLLO)) for nombre, m in modelos.items()}
-    print(pd.DataFrame(medidas).T.round(3).to_string())
+    for temporada in (DESARROLLO, ELECCION):
+        medidas = {nombre: medir(validar(tabla, m, temporada)) for nombre, m in modelos.items()}
+        print(temporada, pd.DataFrame(medidas).T.round(3).to_string(), sep="\n")
