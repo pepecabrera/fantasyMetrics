@@ -48,10 +48,7 @@ def validar(
     ]
     predichas = []
     for numero, jornada in cuentan.groupby("jornada"):
-        entrenamiento = tabla[
-            (tabla["temporada"] < temporada)
-            | ((tabla["temporada"] == temporada) & (tabla["jornada"] < numero))
-        ]
+        entrenamiento = pasado(tabla, temporada, numero)
         jornada = jornada.assign(
             puntos=jornada["puntos"].fillna(0),
             prediccion=modelo(entrenamiento, jornada[VARIABLES]),
@@ -62,6 +59,14 @@ def validar(
     if not predichas:
         raise ValueError(f"No hay datos de {temporada}")
     return pd.concat(predichas)
+
+
+def pasado(tabla: pd.DataFrame, temporada: int, jornada: int) -> pd.DataFrame:
+    """Las filas de jornadas anteriores cuyo resultado se conoce: con ellas se entrena."""
+    anteriores = (tabla["temporada"] < temporada) | (
+        (tabla["temporada"] == temporada) & (tabla["jornada"] < jornada)
+    )
+    return tabla[anteriores & tabla["jugo"].notna()]
 
 
 def medir(predichas: pd.DataFrame) -> pd.Series:

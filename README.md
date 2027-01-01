@@ -45,6 +45,16 @@ También se puede lanzar a mano, en la pestaña *Actions* con *Run workflow*, o 
 uv run --env-file .env python -m fantasymetrics.diaria
 ```
 
+## Predecir la próxima jornada
+
+Entrena el modelo con todo lo anterior y guarda las predicciones. Hay que indicar cuándo empieza la jornada, con su zona horaria, porque la fuente no da fechas:
+
+```bash
+uv run --env-file .env python -m fantasymetrics.modelos.predicciones 2020-09-12T14:00+02:00
+```
+
+Si la jornada ya ha empezado o ya tiene predicciones, no guarda nada.
+
 ## Comprobaciones
 
 ```bash
