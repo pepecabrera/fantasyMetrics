@@ -46,8 +46,8 @@ No se usan la API de LALIGA Fantasy, FutbolFantasy ni Biwenger: ni peticiones, n
 
 | Id | Requisito | Se cumple cuando |
 |---|---|---|
-| RF-07 | Calcular una referencia: media de los últimos 5 partidos jugados × frecuencia con que juega | Se conoce su error medio con estos datos |
-| RF-08 | Predecir la probabilidad de jugar y los puntos esperados de cada jugador | El error medio es menor que el de la referencia, en jornadas que el modelo no ha visto |
+| RF-07 | Calcular una referencia: media de los últimos 5 partidos jugados × frecuencia con que juega | Se conoce su RMSE con estos datos |
+| RF-08 | Predecir la probabilidad de jugar y los puntos esperados de cada jugador | El RMSE es menor que el de la referencia, en jornadas que el modelo no ha visto |
 | RF-09 | Usar solo datos anteriores a la jornada que se predice | Un test lo demuestra |
 | RF-10 | Calcular las predicciones de la próxima jornada cuando se cierre la anterior y sus datos estén guardados | Cada predicción lleva su hora y su versión del modelo, y no cambia después. Si la jornada ya ha empezado, no se guarda ninguna predicción nueva |
 | RF-11 | Comparar cada predicción con los puntos reales | La comparación existe tras cada jornada y **solo es interna** |
@@ -99,6 +99,18 @@ No se usan la API de LALIGA Fantasy, FutbolFantasy ni Biwenger: ni peticiones, n
 
 Con tres temporadas de histórico ya no hace falta reservar las últimas jornadas de 2026/27, y la web puede estar lista antes de que acabe la temporada.
 
+### Cómo se mide el error
+
+Decidido el 01/01/2027, después de [explorar los datos](../cuadernos/exploracion.ipynb) y antes de medir ningún error.
+
+| Qué | Decisión | Motivo |
+|---|---|---|
+| Jugadores | Cuenta quien jugó alguna de las últimas 10 jornadas, también las de la temporada anterior | Solo usa lo que se sabía antes, y cubre el 97 % de los partidos jugados. Con todos, acertar quién no juega sería demasiado fácil |
+| Jornadas | De la 2 a la 38 | En la 1, cerca del 40 % de los que juegan no cumple la regla anterior |
+| Huecos de 2024/25 | No se excluyen. Se mide después cuánto cambia el resultado sin ellos | Con la regla de las 10 jornadas no se nota su efecto a simple vista |
+| Sin `playerId` | Cuentan, sin unir sus temporadas | Suman entre el 13 % y el 15 % de los partidos jugados de 2023/24 y 2024/25 |
+| Métrica | Decide el RMSE. El MAE y el acierto en el top 10 son de apoyo | Se predice una media. El MAE premia acertar la mediana y favorecería predecir de menos |
+
 ## 7. Qué traen los datos
 
 Comprobado el 31/12/2026 con las cuatro temporadas.
@@ -132,5 +144,6 @@ Comprobado el 31/12/2026 con las cuatro temporadas.
 
 ## 9. Por decidir
 
+- Qué se muestra de los debutantes, los fichajes y quien vuelve tras más de 10 jornadas, que no cuentan al medir el error: en la fase 5.
 - Dónde se despliega la API: en la fase 6.
 - Con qué tecnología se hace la web, y si es pública o con contraseña: en la fase 7.
