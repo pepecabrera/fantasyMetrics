@@ -29,4 +29,5 @@ dev = [
     "pandas>=3.1.2",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
+    "scikit-learn>=1.10.0",
 ]
