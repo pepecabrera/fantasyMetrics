@@ -76,7 +76,7 @@ Pasan sin errores, con avisos en 2024/25 y 2025/26: a la fuente le faltan jugado
 - [x] Referencia: media de los últimos 5 partidos jugados × frecuencia con que juega
 - [x] Modelo de probabilidad de jugar y modelo de puntos si juega
 - [x] Elección con 2025/26
-- [ ] Prueba final con lo ya jugado de 2026/27, una sola vez
+- [ ] Prueba final con las jornadas 2 a 17 de 2026/27, una sola vez
 - [ ] Una jornada en vivo: predicciones guardadas antes de que empiece y comparadas al terminar
 
 **Error de la referencia**, medido como dicen los [requisitos](requisitos.md). La frecuencia es la de las últimas 5 jornadas:

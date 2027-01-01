@@ -92,7 +92,7 @@ No se usan la API de LALIGA Fantasy, FutbolFantasy ni Biwenger: ni peticiones, n
 
 1. **Desarrollo** con 2023/24 y 2024/25, siempre entrenando con el pasado y prediciendo la jornada siguiente.
 2. **Elección** del modelo con 2025/26.
-3. **Prueba final**, una sola vez, con las jornadas ya jugadas de 2026/27. Hasta entonces no se usan para decidir nada.
+3. **Prueba final**, una sola vez, con las jornadas 2 a 17 de 2026/27. Hasta entonces no se usan para decidir nada.
 4. **Jornada en vivo:** se guardan las predicciones antes de que empiece y se comparan al terminar. Comprueba que el proceso funciona, no la calidad del modelo: una sola jornada depende demasiado de la suerte.
 5. **Se publica** si el modelo supera a la referencia en la elección y en la prueba final, y la jornada en vivo sale bien.
 6. El resultado se escribe en el repositorio aunque sea malo. No aparece en la web.
@@ -110,6 +110,20 @@ Decidido el 01/01/2027, después de [explorar los datos](../cuadernos/exploracio
 | Huecos de 2024/25 | No se excluyen. Se mide después cuánto cambia el resultado sin ellos | Con la regla de las 10 jornadas no se nota su efecto a simple vista |
 | Sin `playerId` | Cuentan, sin unir sus temporadas | Suman entre el 13 % y el 15 % de los partidos jugados de 2023/24 y 2024/25 |
 | Métrica | Decide el RMSE. El MAE y el acierto en el top 10 son de apoyo | Se predice una media. El MAE premia acertar la mediana y favorecería predecir de menos |
+
+### Prueba final
+
+Fijado el 01/01/2027, antes de hacerla.
+
+| Qué | Decisión |
+|---|---|
+| Jornadas que se miden | De la 2 a la 17 de 2026/27: 16 jornadas, todas cerradas y con los 20 equipos |
+| Jornadas que no entran | La 1, por la regla anterior, y de la 18 en adelante, aunque se cierren antes de hacer la prueba. Tampoco los partidos ya jugados de la 23, que se adelantaron |
+| Con qué se entrena | En cada jornada, con 2023/24, 2024/25, 2025/26 y las jornadas anteriores de 2026/27, incluida la 1 |
+| Modelo | El de árboles elegido con 2025/26, sin cambiar variables ni ajustes |
+| Se supera | Si su RMSE, con todas las predicciones juntas, es menor que el de la referencia en las mismas filas |
+
+El resultado vale, sea cual sea. Solo se repite si un error impide terminarla antes de ver ninguna medida.
 
 ## 7. Qué traen los datos
 
