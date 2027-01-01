@@ -12,7 +12,7 @@ from collections.abc import Callable
 import pandas as pd
 
 from fantasymetrics.datos.migrar import conectar
-from fantasymetrics.modelos.variables import VARIABLES, calcular, leer
+from fantasymetrics.modelos.variables import JORNADAS, VARIABLES, calcular, leer
 
 PRUEBA_FINAL = 2026
 PRIMERA_JORNADA = 2
@@ -32,8 +32,10 @@ def referencia(entrenamiento: pd.DataFrame, jornada: pd.DataFrame) -> pd.Series:
     return jornada["puntos_5"] * jornada["jugado_5"]
 
 
-def validar(tabla: pd.DataFrame, modelo: Modelo, temporada: int) -> pd.DataFrame:
-    """Predice una a una las jornadas de la temporada. Devuelve sus filas con `prediccion`.
+def validar(
+    tabla: pd.DataFrame, modelo: Modelo, temporada: int, hasta: int = JORNADAS
+) -> pd.DataFrame:
+    """Predice una a una las jornadas, hasta esa incluida. Devuelve sus filas con `prediccion`.
 
     `tabla` es la de `calcular`. Solo se predicen las filas que cuentan para medir el error, pero
     se entrena con todas las anteriores. Quien no jugó ni puntuó tiene 0 puntos.
@@ -41,7 +43,7 @@ def validar(tabla: pd.DataFrame, modelo: Modelo, temporada: int) -> pd.DataFrame
     tabla = tabla[tabla["jugo"].notna()]
     cuentan = tabla[
         (tabla["temporada"] == temporada)
-        & (tabla["jornada"] >= PRIMERA_JORNADA)
+        & tabla["jornada"].between(PRIMERA_JORNADA, hasta)
         & (tabla["ausencia"] <= AUSENCIA_MAXIMA)
     ]
     predichas = []

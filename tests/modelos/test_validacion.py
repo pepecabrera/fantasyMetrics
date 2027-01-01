@@ -38,6 +38,11 @@ def test_predice_solo_las_filas_que_cuentan():
     assert predichas["puntos"].tolist() == [3, 5, 0, -1]
 
 
+def test_no_mide_las_jornadas_posteriores_al_corte():
+    # La 4 ya tiene partidos jugados, como los adelantados.
+    assert validar(LIGA, cero, 2021, hasta=3).index.tolist() == [2, 4]
+
+
 def test_entrena_con_todas_las_jornadas_anteriores_y_ninguna_mas():
     vistas = []
 

@@ -76,7 +76,7 @@ Pasan sin errores, con avisos en 2024/25 y 2025/26: a la fuente le faltan jugado
 - [x] Referencia: media de los últimos 5 partidos jugados × frecuencia con que juega
 - [x] Modelo de probabilidad de jugar y modelo de puntos si juega
 - [x] Elección con 2025/26
-- [ ] Prueba final con las jornadas 2 a 17 de 2026/27, una sola vez
+- [x] Prueba final con las jornadas 2 a 17 de 2026/27, una sola vez
 - [ ] Una jornada en vivo: predicciones guardadas antes de que empiece y comparadas al terminar
 
 **Error de la referencia**, medido como dicen los [requisitos](requisitos.md). La frecuencia es la de las últimas 5 jornadas:
@@ -107,6 +107,15 @@ Pasan sin errores, con avisos en 2024/25 y 2025/26: a la fuente le faltan jugado
 - No mejora a la referencia en el top 10: acierta en los puntos de todos, no en quién hará la mejor puntuación.
 - Por jornada, su RMSE va de 2,89 a 3,70. Con ese intervalo se compara la jornada en vivo.
 - **Huecos de 2024/25:** sin entrenar con sus jornadas 29 a 38, el RMSE sube de 3,238 a 3,240. Se dejan.
+
+**Prueba final con 2026/27: superada.** Hecha el 01/01/2027, una sola vez, con 7.416 predicciones de las jornadas 2 a 17:
+
+| Modelo | RMSE | MAE | Acierto en el top 10 |
+|---|---|---|---|
+| Referencia | 3,600 | 2,549 | 21,5 % |
+| **Árboles** | **3,388** | 2,470 | 23,8 % |
+
+Supera a la referencia en las 16 jornadas. Por jornada, su RMSE va de 3,07 a 3,60.
 
 **Dos comprobaciones distintas:** que el modelo es bueno se decide con el histórico, que son decenas de jornadas. La jornada en vivo comprueba que el proceso funciona de principio a fin. Una sola jornada depende demasiado de la suerte para medir la calidad del modelo.
 
