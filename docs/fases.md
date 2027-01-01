@@ -70,7 +70,7 @@ Pasan sin errores, con avisos en 2024/25 y 2025/26: a la fuente le faltan jugado
 
 ## Fase 4. Modelos
 
-- [ ] Exploración de los datos en un cuaderno, publicado sin tablas de la fuente
+- [x] Exploración de los datos en un cuaderno, publicado sin tablas de la fuente
 - [ ] Decidir cómo tratar los huecos de las temporadas pasadas, sobre todo el final de 2024/25
 - [ ] Variables, con un test que demuestra que ninguna usa datos futuros
 - [ ] Referencia: media de los últimos 5 partidos jugados × frecuencia con que juega
