@@ -1,6 +1,6 @@
 """Aplica los archivos SQL pendientes, en orden.
 
-Para lanzarlo: uv run --env-file .env python -m fantasymetrics.migrar
+Para lanzarlo: uv run --env-file .env python -m fantasymetrics.datos.migrar
 """
 
 import os

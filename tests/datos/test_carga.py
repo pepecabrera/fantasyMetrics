@@ -3,8 +3,8 @@ import copy
 import pytest
 from conftest import desglose, en_bytes
 
-from fantasymetrics.carga import guardar
-from fantasymetrics.lectura import leer
+from fantasymetrics.datos.carga import guardar
+from fantasymetrics.datos.lectura import leer
 
 TABLAS = ("temporadas", "equipos", "jugadores", "actuaciones")
 

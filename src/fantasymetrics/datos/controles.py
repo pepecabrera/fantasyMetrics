@@ -1,6 +1,6 @@
 """Comprueba lo que hay guardado. Solo lee la base y solo muestra recuentos.
 
-Para lanzarlo: uv run --env-file .env python -m fantasymetrics.controles
+Para lanzarlo: uv run --env-file .env python -m fantasymetrics.datos.controles
 
 Un error es algo que no debe pasar y hace que el programa termine con fallo. Un aviso es un hueco
 de la fuente: los datos que hay son correctos, pero faltan jugadores.
@@ -10,7 +10,7 @@ from datetime import date
 
 import psycopg
 
-from fantasymetrics.migrar import conectar
+from fantasymetrics.datos.migrar import conectar
 
 # Un equipo ha jugado una jornada si al menos 11 de sus jugadores tienen puntos en ella.
 # Entre todos reparten 990 minutos por partido, algo menos si hay expulsiones.

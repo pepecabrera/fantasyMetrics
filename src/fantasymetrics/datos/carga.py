@@ -1,6 +1,6 @@
 """Carga en la base temporadas ya descargadas. Repetirlo no cambia nada.
 
-Para lanzarla: uv run --env-file .env python -m fantasymetrics.carga 2023 2024
+Para lanzarla: uv run --env-file .env python -m fantasymetrics.datos.carga 2023 2024
 """
 
 import sys
@@ -8,9 +8,9 @@ import sys
 import psycopg
 from psycopg.types.json import Jsonb
 
-from fantasymetrics.descarga import CARPETA
-from fantasymetrics.lectura import Temporada, leer
-from fantasymetrics.migrar import conectar
+from fantasymetrics.datos.descarga import CARPETA
+from fantasymetrics.datos.lectura import Temporada, leer
+from fantasymetrics.datos.migrar import conectar
 
 
 def guardar(conexion: psycopg.Connection, t: Temporada) -> tuple[int, int]:

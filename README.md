@@ -25,10 +25,10 @@ uv sync
 Copia `.env.example` como `.env` y rellénalo. Necesitas una key propia de Analítica Fantasy y una base Postgres.
 
 ```bash
-uv run --env-file .env python -m fantasymetrics.migrar          # crea las tablas que falten
-uv run --env-file .env python -m fantasymetrics.descarga 2023   # una petición por temporada
-uv run --env-file .env python -m fantasymetrics.carga 2023      # admite varias temporadas
-uv run --env-file .env python -m fantasymetrics.controles       # solo lee y muestra recuentos
+uv run --env-file .env python -m fantasymetrics.datos.migrar          # crea las tablas que falten
+uv run --env-file .env python -m fantasymetrics.datos.descarga 2023   # una petición por temporada
+uv run --env-file .env python -m fantasymetrics.datos.carga 2023      # admite varias temporadas
+uv run --env-file .env python -m fantasymetrics.datos.controles       # solo lee y muestra recuentos
 ```
 
 La temporada se nombra por su año de inicio. Las descargas se guardan en `~/fantasyMetrics-datos`, fuera del repositorio. Repetir la carga no cambia nada, y si algo no cuadra no entra ningún dato.

@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from fantasymetrics.jornadas import cerradas
+from fantasymetrics.datos.jornadas import cerradas
 
 LUNES, MARTES, MIERCOLES, JUEVES = (date(2020, 10, dia) for dia in (5, 6, 7, 8))
 

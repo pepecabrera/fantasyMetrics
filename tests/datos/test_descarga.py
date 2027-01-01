@@ -1,7 +1,7 @@
 import httpx
 import pytest
 
-from fantasymetrics.descarga import descargar_a_archivo
+from fantasymetrics.datos.descarga import descargar_a_archivo
 
 
 def cliente(estado, peticiones, **respuesta):

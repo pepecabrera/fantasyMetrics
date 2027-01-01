@@ -1,6 +1,8 @@
 """Mide cuánto se equivoca un modelo al predecir cada jornada solo con las anteriores.
 
-Para ver el error de la referencia: uv run --env-file .env python -m fantasymetrics.validacion
+Para ver el error de la referencia:
+uv run --env-file .env python -m fantasymetrics.modelos.validacion
+
 Solo lee la base y solo muestra agregados. No lee la temporada de la prueba final, que se usa una
 única vez. Qué filas cuentan y qué métrica decide está en el apartado 6 de docs/requisitos.md.
 """
@@ -9,8 +11,8 @@ from collections.abc import Callable
 
 import pandas as pd
 
-from fantasymetrics.migrar import conectar
-from fantasymetrics.variables import VARIABLES, calcular, leer
+from fantasymetrics.datos.migrar import conectar
+from fantasymetrics.modelos.variables import VARIABLES, calcular, leer
 
 PRUEBA_FINAL = 2026
 PRIMERA_JORNADA = 2

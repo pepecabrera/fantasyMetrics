@@ -11,12 +11,12 @@ from datetime import UTC, date, datetime
 import httpx
 import psycopg
 
-from fantasymetrics.carga import guardar, sin_datos
-from fantasymetrics.controles import temporada_de
-from fantasymetrics.descarga import descargar
-from fantasymetrics.jornadas import cerradas
-from fantasymetrics.lectura import leer
-from fantasymetrics.migrar import conectar
+from fantasymetrics.datos.carga import guardar, sin_datos
+from fantasymetrics.datos.controles import temporada_de
+from fantasymetrics.datos.descarga import descargar
+from fantasymetrics.datos.jornadas import cerradas
+from fantasymetrics.datos.lectura import leer
+from fantasymetrics.datos.migrar import conectar
 
 
 def actualizar(

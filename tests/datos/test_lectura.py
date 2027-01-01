@@ -1,7 +1,7 @@
 import pytest
 from conftest import en_bytes
 
-from fantasymetrics.lectura import leer
+from fantasymetrics.datos.lectura import leer
 
 
 def test_lee_cada_jornada_por_su_numero_y_distingue_cero_de_no_jugar(respuesta):

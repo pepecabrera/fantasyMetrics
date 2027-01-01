@@ -1,6 +1,6 @@
 """Descarga una temporada de Analítica Fantasy y la guarda fuera del repositorio.
 
-Para lanzarla: uv run --env-file .env python -m fantasymetrics.descarga 2023
+Para lanzarla: uv run --env-file .env python -m fantasymetrics.datos.descarga 2023
 """
 
 import os

@@ -1,8 +1,8 @@
 import pandas as pd
 import pytest
 
-from fantasymetrics.validacion import medir, referencia, validar
-from fantasymetrics.variables import VARIABLES
+from fantasymetrics.modelos.validacion import medir, referencia, validar
+from fantasymetrics.modelos.variables import VARIABLES
 
 NADA = float("nan")
 

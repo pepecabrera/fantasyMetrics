@@ -3,7 +3,7 @@ import random
 import pandas as pd
 import pytest
 
-from fantasymetrics.variables import VARIABLES, calcular, leer
+from fantasymetrics.modelos.variables import VARIABLES, calcular, leer
 
 
 def jugador(fantasy_id=1, jugador_id=101, temporada=2020, equipo=1, posicion=4):

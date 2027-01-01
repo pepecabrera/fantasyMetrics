@@ -1,4 +1,4 @@
-from fantasymetrics.migrar import migrar
+from fantasymetrics.datos.migrar import migrar
 
 
 def test_migrar_dos_veces_no_repite(conexion):

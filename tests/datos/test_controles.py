@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from fantasymetrics.controles import controlar, temporada_de
+from fantasymetrics.datos.controles import controlar, temporada_de
 
 
 @pytest.mark.parametrize(

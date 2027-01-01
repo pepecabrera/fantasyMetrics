@@ -4,7 +4,7 @@ import os
 import psycopg
 import pytest
 
-from fantasymetrics.migrar import migrar
+from fantasymetrics.datos.migrar import migrar
 
 # Variable distinta de DATABASE_URL para que los tests nunca toquen la base real.
 URL = os.environ.get("TEST_DATABASE_URL")
