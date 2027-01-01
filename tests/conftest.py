@@ -18,7 +18,7 @@ def conexion():
     with psycopg.connect(URL) as conexion:
         conexion.execute("create schema prueba")
         conexion.execute("set local search_path to prueba")
-        assert migrar(conexion) == ["001_datos.sql"]
+        assert migrar(conexion) == ["001_datos.sql", "002_predicciones.sql"]
         yield conexion
         conexion.rollback()
 

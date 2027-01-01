@@ -10,5 +10,5 @@ def test_todas_las_tablas_tienen_rls(conexion):
         "select relname, relrowsecurity from pg_class "
         "where relnamespace = 'prueba'::regnamespace and relkind = 'r'"
     ).fetchall()
-    assert len(tablas) == 5
+    assert len(tablas) == 6
     assert [nombre for nombre, rls in tablas if not rls] == []
