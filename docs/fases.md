@@ -74,7 +74,7 @@ Pasan sin errores, con avisos en 2024/25 y 2025/26: a la fuente le faltan jugado
 - [x] Decidir cómo tratar los huecos de las temporadas pasadas, sobre todo el final de 2024/25
 - [x] Variables, con un test que demuestra que ninguna usa datos futuros
 - [x] Referencia: media de los últimos 5 partidos jugados × frecuencia con que juega
-- [ ] Modelo de probabilidad de jugar y modelo de puntos si juega
+- [x] Modelo de probabilidad de jugar y modelo de puntos si juega
 - [ ] Elección con 2025/26 y prueba final con lo ya jugado de 2026/27
 - [ ] Una jornada en vivo: predicciones guardadas antes de que empiece y comparadas al terminar
 
@@ -85,6 +85,14 @@ Pasan sin errores, con avisos en 2024/25 y 2025/26: a la fuente le faltan jugado
 | 2023/24 | 3,529 | 2,527 | 10,2 % |
 | 2024/25 | 3,445 | 2,439 | 10,9 % |
 | 2025/26 | 3,455 | 2,458 | 11,8 % |
+
+**Error de los candidatos en 2024/25**, la temporada de desarrollo. Con ella se ajustaron, así que la comparación que vale es la de 2025/26:
+
+| Modelo | RMSE | MAE | Acierto en el top 10 |
+|---|---|---|---|
+| Referencia | 3,445 | 2,439 | 10,9 % |
+| Lineal | 3,259 | 2,382 | 16,5 % |
+| Árboles | 3,239 | 2,362 | 14,7 % |
 
 **Dos comprobaciones distintas:** que el modelo es bueno se decide con el histórico, que son decenas de jornadas. La jornada en vivo comprueba que el proceso funciona de principio a fin. Una sola jornada depende demasiado de la suerte para medir la calidad del modelo.
 
